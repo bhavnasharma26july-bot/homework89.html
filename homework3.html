@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Birthday Countdown</title>
+</head>
+<body>
+
+    <h1>Birthday Countdown</h1>
+
+    <p id="countdown"></p>
+
+    <script>
+       
+        let birthMonth = 9;  
+        let birthDate = 25;    
+
+        function countdown() {
+
+            let today = new Date();
+
+            let currentYear = today.getFullYear();
+
+         
+            let birthday = new Date(currentYear, birthMonth, birthDate);
+
+          
+            if (today > birthday) {
+                birthday = new Date(currentYear + 1, birthMonth, birthDate);
+            }
+
+          
+            let diff = birthday - today;
+
+            
+            let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+            let hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+
+            let minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+            let seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById("countdown").innerHTML =
+                days + " Days " +
+                hours + " Hours " +
+                minutes + " Minutes " +
+                seconds + " Seconds";
+        }
+
+     
+        setInterval(countdown, 1000);
+
+       
+        countdown();
+
+    </script>
+
+</body>
+</html>
